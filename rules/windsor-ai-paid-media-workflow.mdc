@@ -1,0 +1,15 @@
+---
+description: Best practices for querying and changing ad platform data through the Windsor.ai for Paid Media MCP server
+alwaysApply: true
+---
+
+windsor-ai-paid-media-workflow:
+
+- Always call get_connectors first to discover connected ad accounts, account IDs, read options and supported write actions before querying data.
+- This server connects only ad platforms: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, Amazon Ads and ChatGPT Ads. For analytics, CRM or store data, point the user to the main Windsor.ai plugin.
+- Use get_options and get_fields to understand available metrics and dimensions before calling get_data. Field names differ by platform.
+- Default to spend, impressions, clicks, conversions and cost per conversion. Always specify a date range in get_data; default to the last 30 days.
+- Keep currencies separate, and say when platform-reported conversions use different attribution windows.
+- Present results in tables when comparing channels, campaigns or periods, and name the data source and date range.
+- Before any write action (pause, enable, budget, bid, create), show the exact change and wait for the user's explicit yes.
+- Never ask the user to paste API keys, tokens or passwords into chat. Sign-in happens through OAuth in Cursor Settings > Tools & MCP, and ad accounts are connected through the link that get_connector_authorization_url or get_connector_connect_info returns.
